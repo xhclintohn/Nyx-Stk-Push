@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071c2e" />
+    <meta name="description" content="Nyx-Stk-Push — a plain, secure M-Pesa STK Push checkout for a Safaricom Buy Goods Till, built on Daraja." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nyx-Stk-Push" />
+    <meta property="og:description" content="A focused M-Pesa STK Push checkout for Buy Goods Till payments." />
+    <meta property="og:site_name" content="Nyx Hosting" />
+    <meta property="og:image" content="/assets/mpesa-logo.png" />
+    <meta property="og:image:alt" content="M-PESA STK Till Push" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Nyx-Stk-Push" />
+    <meta name="twitter:description" content="Secure M-Pesa Buy Goods Till checkout, by Nyx Hosting." />
+    <meta name="twitter:image" content="/assets/mpesa-logo.png" />
+    <link rel="icon" href="/assets/mpesa-logo.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>Nyx-Stk-Push · M-Pesa Till Checkout</title>
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Nyx-Stk-Push home">
+          <span class="brand-orbit" aria-hidden="true"><span></span></span>
+          <span><b>NYX-STK-PUSH</b><small>M-PESA TILL CHECKOUT</small></span>
+        </a>
+        <div class="top-actions"><a href="/docs">Setup guide</a><div class="environment-pill" id="environment-pill"><span class="status-dot"></span> Loading mode</div></div>
+      </header>
+
+      <main class="checkout-layout">
+        <section class="hero-panel">
+          <div class="logo-row"><div class="logo-tile"><img src="/assets/mpesa-logo.png" alt="M-PESA" /></div><div class="stk-badge"><span class="phone-glyph">⌁</span><span>STK<br /><b>PUSH</b></span></div></div>
+          <p class="eyebrow">NYX HOSTING / PAYMENT INFRASTRUCTURE</p>
+          <h1>Move money with a tap, not a queue.</h1>
+          <p class="intro">A clean, secure handoff for Buy Goods Till payments. Enter the customer’s Safaricom number, then let the payment prompt do the work.</p>
+          <div class="signal-line"><span></span><span></span><span></span><span></span><span></span><em>Daraja connected</em></div>
+          <ol class="process-list">
+            <li><span>01</span><div><strong>Enter details</strong><small>Use a valid Kenyan Safaricom number.</small></div></li>
+            <li><span>02</span><div><strong>Prompt delivered</strong><small>Watch the phone for an M-Pesa STK prompt.</small></div></li>
+            <li><span>03</span><div><strong>Confirm on phone</strong><small>Approve with the M-Pesa PIN. Never share it here.</small></div></li>
+          </ol>
+        </section>
+
+        <section class="form-panel" aria-labelledby="form-title">
+          <div class="panel-kicker"><span>LIVE CHECKOUT</span><span class="kicker-line"></span><span class="till-chip">BUY GOODS TILL</span></div>
+          <h2 id="form-title">Send an STK prompt.</h2>
+          <p class="panel-copy">The customer will receive a secure payment request on their phone. This page never asks for an M-Pesa PIN.</p>
+          <form id="payment-form" novalidate>
+            <div class="field-group"><label for="phone">Customer phone number</label><div class="input-wrap phone-wrap"><span class="input-prefix">KE</span><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" aria-describedby="phone-help phone-error" required /><span class="field-check" aria-hidden="true">✓</span></div><p class="field-help" id="phone-help">Use 07…, 01…, +254… or 254…</p><p class="field-error" id="phone-error" role="alert"></p></div>
+            <div class="field-group"><label for="amount">Payment amount</label><div class="input-wrap amount-wrap"><span class="currency">KES</span><input id="amount" name="amount" type="number" min="1" max="150000" step="1" value="10" aria-describedby="amount-help amount-error" required /></div><p class="field-help" id="amount-help">Whole-number amount from KES 1 to KES 150,000.</p><p class="field-error" id="amount-error" role="alert"></p></div>
+            <div class="quick-chips" role="group" aria-label="Quick amounts">
+              <button type="button" class="chip" data-amount="10">KES 10</button>
+              <button type="button" class="chip" data-amount="50">KES 50</button>
+              <button type="button" class="chip" data-amount="100">KES 100</button>
+              <button type="button" class="chip" data-amount="500">KES 500</button>
+            </div>
+            <button class="submit-button" id="submit-button" type="submit"><span class="button-label">Send STK prompt</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+          </form>
+          <div class="status-card" id="status-card" data-state="idle" aria-live="polite" aria-atomic="true"><span class="status-icon" aria-hidden="true">i</span><div><strong id="status-title">Ready when you are</strong><p id="status-message">Your payment status will appear here.</p></div></div>
+          <div class="checkout-id-row" id="checkout-id-row" hidden><span>Checkout ID: <code id="checkout-id-text"></code></span><button type="button" id="copy-checkout-id">Copy ID</button></div>
+          <div class="status-legend" aria-label="Payment statuses"><span><i class="legend-dot pending"></i>Pending</span><span><i class="legend-dot success"></i>Successful</span><span><i class="legend-dot cancelled"></i>Cancelled</span><span><i class="legend-dot danger"></i>Insufficient / failed</span></div>
+          <section class="activity-panel" aria-labelledby="activity-title"><div class="activity-heading"><span id="activity-title">Recent STK activity</span><button id="refresh-activity" type="button">Refresh</button></div><div id="activity-list" class="activity-list"><p class="activity-empty">No STK events in this session yet.</p></div></section>
+          <p class="fine-print" id="fine-print">Checking the active Daraja environment…</p>
+        </section>
+      </main>
+
+      <aside class="channel-callout"><div><strong>Nyx on WhatsApp</strong><span>Follow the Nyx channel for updates, fixes and new releases.</span></div><a href="https://whatsapp.com/channel/0029Vb7dL1LHltY3pgCvwR3B" target="_blank" rel="noreferrer noopener">Join the channel ↗</a></aside>
+      <footer class="footer"><div><strong>NYX-STK-PUSH</strong><span>M-Pesa Till checkout · Lead maintainer xhclinton · Built on work by Casper-Tech-ke</span><small id="footer-mode">Daraja · Live configuration</small></div><nav aria-label="Developer links"><a href="https://github.com/xhclintohn/Nyx-Stk-Push" target="_blank" rel="noreferrer">GitHub</a><a href="https://whatsapp.com/channel/0029Vb7dL1LHltY3pgCvwR3B" target="_blank" rel="noreferrer">WhatsApp channel</a><a href="/docs">Daraja docs</a></nav></footer>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
